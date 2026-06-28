@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CommandLyne — Onboarding Academy</title>
+<style>
+:root{
+  --bg:#0b1020; --bg2:#0e1530; --panel:#121a36; --panel2:#16204a;
+  --line:#26315c; --line2:#33407a;
+  --text:#eaf0ff; --muted:#9aa7d4; --muted2:#6f7cae;
+  --brand:#5b8cff; --brand2:#8b6bff; --accent:#21d4a8; --gold:#f4c869;
+  --danger:#ff6b7d; --ok:#21d4a8; --warn:#f4c869;
+  --grad:linear-gradient(120deg,#5b8cff,#8b6bff);
+  --grad2:linear-gradient(120deg,#21d4a8,#5b8cff);
+  --shadow:0 18px 50px rgba(0,0,0,.45);
+  --r:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  background:radial-gradient(1200px 700px at 80% -10%,#1a2150 0%,transparent 55%),
+             radial-gradient(900px 600px at -10% 110%,#1b2a5a 0%,transparent 50%),
+             var(--bg);
+  color:var(--text); line-height:1.55; min-height:100vh;
+}
+a{color:var(--brand);text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none}
+.hidden{display:none !important}
+
+/* layout */
+.app{display:grid;grid-template-columns:264px 1fr;min-height:100vh}
+.sidebar{
+  background:linear-gradient(180deg,var(--bg2),var(--bg));
+  border-right:1px solid var(--line); padding:22px 18px; position:sticky;top:0;height:100vh;
+  display:flex;flex-direction:column;gap:18px;overflow-y:auto;
+}
+.brand{display:flex;align-items:center;gap:11px}
+.brand .logo{
+  width:40px;height:40px;border-radius:11px;background:var(--grad);
+  display:grid;place-items:center;font-weight:800;font-size:19px;color:#fff;
+  box-shadow:0 8px 20px rgba(91,140,255,.45);
+}
+.brand .bn{font-weight:800;font-size:15px;letter-spacing:.2px}
+.brand .bs{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.navsec{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted2);margin:6px 4px 2px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.navbtn{
+  display:flex;align-items:center;gap:11px;background:transparent;color:var(--muted);
+  padding:10px 12px;border-radius:11px;font-size:14px;font-weight:600;text-align:left;width:100%;
+  transition:.15s;border:1px solid transparent;
+}
+.navbtn:hover{background:var(--panel);color:var(--text)}
+.navbtn.active{background:var(--panel2);color:#fff;border-color:var(--line2)}
+.navbtn .dot{width:9px;height:9px;border-radius:50%;background:var(--muted2);flex:none}
+.navbtn.l1 .dot{background:var(--brand)} .navbtn.l2 .dot{background:var(--brand2)} .navbtn.l3 .dot{background:var(--gold)}
+.navbtn.lock{opacity:.5}
+.side-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
+.learner{display:flex;align-items:center;gap:10px}
+.learner .av{width:34px;height:34px;border-radius:50%;background:var(--grad2);display:grid;place-items:center;font-weight:800;color:#04221b;flex:none}
+.learner .ln{font-size:13px;font-weight:700;line-height:1.2}
+.learner .ls{font-size:11px;color:var(--muted)}
+.linkbtn{background:none;color:var(--muted2);font-size:11.5px;padding:6px 2px;font-weight:600}
+.linkbtn:hover{color:var(--brand)}
+
+/* main */
+.main{padding:30px 40px 70px;max-width:1080px;width:100%}
+.crumbs{font-size:12.5px;color:var(--muted);margin-bottom:14px;font-weight:600}
+.crumbs span{color:var(--text)}
+h1{font-size:30px;margin:0 0 6px;letter-spacing:-.4px;line-height:1.15}
+h2{font-size:21px;margin:30px 0 12px;letter-spacing:-.2px}
+h3{font-size:16px;margin:0 0 8px}
+.lead{color:var(--muted);font-size:15.5px;max-width:760px}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.4px;text-transform:uppercase}
+.pill.b{background:rgba(91,140,255,.16);color:#a9c2ff;border:1px solid rgba(91,140,255,.35)}
+.pill.p{background:rgba(139,107,255,.16);color:#c3b2ff;border:1px solid rgba(139,107,255,.35)}
+.pill.g{background:rgba(244,200,105,.14);color:#f4d68d;border:1px solid rgba(244,200,105,.32)}
+.pill.t{background:rgba(33,212,168,.14);color:#7ff0d4;border:1px solid rgba(33,212,168,.3)}
+
+/* hero */
+.hero{
+  background:linear-gradient(120deg,rgba(91,140,255,.16),rgba(139,107,255,.13));
+  border:1px solid var(--line2);border-radius:22px;padding:32px 34px;margin-bottom:8px;position:relative;overflow:hidden;
+}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(139,107,255,.4),transparent 65%);filter:blur(8px)}
+.hero h1{font-size:34px}
+.hero .lead{font-size:16px;max-width:640px}
+.hero-stats{display:flex;gap:26px;margin-top:22px;flex-wrap:wrap;position:relative;z-index:2}
+.hstat .n{font-size:24px;font-weight:800}
+.hstat .l{font-size:12px;color:var(--muted);font-weight:600}
+
+/* cards grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:18px}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;
+  transition:.18s;position:relative;display:flex;flex-direction:column;
+}
+.card:hover{border-color:var(--line2);transform:translateY(-3px);box-shadow:var(--shadow)}
+.lvlcard{cursor:pointer}
+.lvlcard.locked{opacity:.55;cursor:not-allowed}
+.lvlcard .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.ring{--p:0;width:58px;height:58px;border-radius:50%;flex:none;
+  background:conic-gradient(var(--accent) calc(var(--p)*1%), #223 0);display:grid;place-items:center}
+.ring i{width:46px;height:46px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:13px;font-weight:800;font-style:normal}
+.lvlcard h3{font-size:18px;margin-bottom:3px}
+.lvlcard .desc{font-size:13.5px;color:var(--muted);min-height:42px}
+.lvlcard .meta{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:12.5px;color:var(--muted2);font-weight:600}
+.lvlcard .cta{margin-top:14px;font-weight:700;font-size:13.5px;color:var(--brand)}
+.lockmsg{font-size:12.5px;color:var(--gold);font-weight:600;margin-top:14px}
+
+/* module rows */
+.modlist{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.modrow{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+  display:flex;align-items:center;gap:16px;transition:.16s;
+}
+.modrow.avail{cursor:pointer}
+.modrow.avail:hover{border-color:var(--line2);transform:translateX(3px)}
+.modrow.locked{opacity:.5}
+.modrow .ix{width:40px;height:40px;border-radius:11px;flex:none;display:grid;place-items:center;font-weight:800;
+  background:var(--panel2);border:1px solid var(--line2);font-size:15px}
+.modrow.done .ix{background:rgba(33,212,168,.18);border-color:rgba(33,212,168,.45);color:var(--ok)}
+.modrow .body{flex:1;min-width:0}
+.modrow .ti{font-weight:700;font-size:15px}
+.modrow .su{font-size:12.5px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;margin-top:3px}
+.modrow .st{font-size:12px;font-weight:700;flex:none}
+.modrow .st.done{color:var(--ok)} .modrow .st.lock{color:var(--muted2)} .modrow .st.go{color:var(--brand)}
+.exrow{background:linear-gradient(120deg,rgba(244,200,105,.1),rgba(139,107,255,.08));border-color:var(--line2)}
+.grouphead{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:22px 0 4px;padding:0 2px}
+.grouphead:first-child{margin-top:6px}
+.grouphead .gh-l{display:flex;align-items:center;gap:13px;min-width:0}
+.grouphead .gh-ix{width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;font-weight:800;font-size:14px;
+  background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(91,140,255,.35)}
+.grouphead .gh-ti{font-weight:800;font-size:16.5px;letter-spacing:-.2px}
+.grouphead .gh-su{font-size:12.5px;color:var(--muted)}
+.grouphead .gh-prog{font-size:12px;font-weight:700;color:var(--muted2);background:var(--panel);border:1px solid var(--line);padding:5px 11px;border-radius:999px;flex:none}
+.modrow.sub{margin-left:14px;border-left:2px solid var(--line2)}
+/* role-tagged use cases */
+.usecases{display:grid;gap:12px;margin-top:4px}
+.ucase{display:flex;gap:13px;align-items:flex-start;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.ucase .role{flex:none;font-size:11px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;color:#04221b;background:var(--accent);
+  padding:5px 10px;border-radius:999px;white-space:nowrap}
+.ucase .uc{font-size:14px;color:#dbe3ff}
+
+/* lesson */
+.section{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;margin-top:16px}
+.section .kicker{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--brand);margin-bottom:8px}
+.section.why .kicker{color:var(--brand2)}
+.section p{margin:0;color:#dbe3ff}
+.benefits{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.benefits li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;color:#dbe3ff}
+.benefits li:before{content:"✓";color:var(--ok);font-weight:800;flex:none;margin-top:1px}
+.callout{border-left:3px solid var(--brand);background:var(--panel2);border-radius:0 12px 12px 0;padding:14px 18px;margin-top:6px}
+.callout.real{border-color:var(--accent)}
+.callout .cl{font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+
+/* animated step player */
+.player{margin-top:6px}
+.stage{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#05080f;
+  aspect-ratio:16/9;display:grid;place-items:center}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#05080f}
+.stage img.anim{animation:kb 6s ease-out forwards, fin .6s ease both}
+@keyframes kb{0%{transform:scale(1.04)}100%{transform:scale(1.10)}}
+@keyframes fin{0%{opacity:0}100%{opacity:1}}
+.badge-step{position:absolute;top:12px;left:12px;z-index:3;background:rgba(11,16,32,.82);backdrop-filter:blur(4px);
+  border:1px solid var(--line2);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700}
+.spot{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(circle at 50% 60%,transparent 40%,rgba(5,8,15,.35) 100%);opacity:.0;transition:.4s}
+.stage.playing .spot{opacity:1}
+.pcontrols{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.pbtn{background:var(--panel2);border:1px solid var(--line2);color:var(--text);border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;transition:.15s}
+.pbtn:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+.pbtn.primary{background:var(--grad);border:none;color:#fff}
+.dots{display:flex;gap:7px;margin-left:auto}
+.dots b{width:9px;height:9px;border-radius:50%;background:var(--line2);cursor:pointer;transition:.15s;display:block}
+.dots b.on{background:var(--brand);transform:scale(1.25)}
+.steplist{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.stepitem{display:flex;gap:13px;padding:11px 13px;border-radius:11px;border:1px solid transparent;cursor:pointer;transition:.15s}
+.stepitem:hover{background:var(--panel2)}
+.stepitem.on{background:var(--panel2);border-color:var(--line2)}
+.stepitem .sn{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:13px;
+  background:var(--line);color:var(--muted)}
+.stepitem.on .sn{background:var(--grad);color:#fff}
+.stepitem .sc .st{font-weight:700;font-size:14px}
+.stepitem .sc .sd{font-size:13px;color:var(--muted);margin-top:2px}
+
+/* practical */
+.practical{background:linear-gradient(120deg,rgba(33,212,168,.09),rgba(91,140,255,.07));border:1px solid var(--line2);border-radius:var(--r);padding:22px 24px;margin-top:16px}
+.practical ol{margin:10px 0 0;padding-left:20px}
+.practical li{margin-bottom:8px;color:#dbe3ff}
+
+/* quiz */
+.quizwrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px;margin-top:16px}
+.qitem{border-bottom:1px solid var(--line);padding:18px 0}
+.qitem:first-of-type{padding-top:0}
+.qitem:last-of-type{border-bottom:none}
+.qq{font-weight:700;font-size:15.5px;margin-bottom:12px}
+.qq .num{color:var(--brand);margin-right:7px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;gap:11px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:11px;cursor:pointer;transition:.13s;font-size:14px}
+.opt:hover{border-color:var(--line2);background:var(--panel2)}
+.opt input{accent-color:var(--brand);width:17px;height:17px;flex:none}
+.opt.correct{border-color:var(--ok);background:rgba(33,212,168,.12)}
+.opt.wrong{border-color:var(--danger);background:rgba(255,107,125,.1)}
+.explain{font-size:13px;color:var(--muted);margin-top:10px;padding:10px 13px;background:var(--panel2);border-radius:10px;display:none}
+.explain.show{display:block}
+.explain b{color:var(--text)}
+.qfoot{display:flex;align-items:center;gap:16px;margin-top:22px;flex-wrap:wrap}
+.bigbtn{background:var(--grad);color:#fff;font-weight:800;font-size:15px;padding:13px 26px;border-radius:12px;transition:.15s}
+.bigbtn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.bigbtn.ghost{background:var(--panel2);border:1px solid var(--line2)}
+.bigbtn.gold{background:linear-gradient(120deg,#f4c869,#f0a64e);color:#3a2a05}
+.result{font-weight:800;font-size:16px}
+.result.pass{color:var(--ok)} .result.fail{color:var(--danger)}
+
+/* progress bar */
+.pbar{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:8px}
+.pbar i{display:block;height:100%;background:var(--grad2);border-radius:999px;transition:.5s;width:0}
+
+/* certificate */
+.certwrap{display:grid;place-items:center;margin-top:18px}
+#cert-svg-host svg{width:100%;max-width:820px;height:auto;border-radius:14px;box-shadow:var(--shadow)}
+.certactions{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap;justify-content:center}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(5,8,18,.78);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:100;padding:20px}
+.modal .box{background:var(--panel);border:1px solid var(--line2);border-radius:20px;padding:34px;max-width:440px;width:100%;text-align:center;box-shadow:var(--shadow)}
+.modal .logo{width:54px;height:54px;border-radius:14px;background:var(--grad);display:grid;place-items:center;font-weight:800;font-size:24px;margin:0 auto 16px;color:#fff}
+.modal input{width:100%;margin-top:18px;padding:13px 16px;border-radius:12px;border:1px solid var(--line2);background:var(--bg);color:var(--text);font-size:15px}
+.modal input:focus{outline:none;border-color:var(--brand)}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--panel2);border:1px solid var(--line2);
+  padding:13px 22px;border-radius:12px;font-weight:700;font-size:14px;box-shadow:var(--shadow);opacity:0;transition:.3s;z-index:120;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.ok{border-color:rgba(33,212,168,.5)} .toast.bad{border-color:rgba(255,107,125,.5)}
+
+.backbtn{background:var(--panel2);border:1px solid var(--line2);color:var(--muted);padding:8px 14px;border-radius:10px;font-weight:600;font-size:13px;margin-bottom:14px}
+.backbtn:hover{color:#fff}
+
+@media (max-width:880px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:relative;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}
+  .sidebar .nav,.sidebar .navsec,.side-foot{width:100%}
+  .main{padding:22px 18px 60px}
+  h1{font-size:25px}.hero h1{font-size:27px}
+}
+@media print{
+  body *{visibility:hidden}
+  #cert-svg-host,#cert-svg-host *{visibility:visible}
+  #cert-svg-host{position:fixed;inset:0;display:grid;place-items:center;background:#fff}
+  #cert-svg-host svg{max-width:100%;box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">C</div>
+      <div><div class="bn">CommandLyne</div><div class="bs">Onboarding Academy</div></div>
+    </div>
+    <div>
+      <div class="navsec">Navigation</div>
+      <div class="nav">
+        <button class="navbtn active" data-nav="home"><span class="dot" style="background:var(--accent)"></span>Dashboard</button>
+      </div>
+      <div class="navsec">Curriculum</div>
+      <div class="nav" id="levelNav"></div>
+    </div>
+    <div class="side-foot">
+      <div class="learner">
+        <div class="av" id="avInit">?</div>
+        <div><div class="ln" id="learnerName">Learner</div><div class="ls" id="learnerProg">0% complete</div></div>
+      </div>
+      <button class="linkbtn" id="renameBtn">✎ Change name</button>
+      <button class="linkbtn" id="resetBtn">↺ Reset progress</button>
+    </div>
+  </aside>
+
+  <main class="main" id="view"></main>
+</div>
+
+<div class="modal" id="nameModal">
+  <div class="box">
+    <div class="logo">C</div>
+    <h2 style="margin:0">Welcome to the CommandLyne Academy</h2>
+    <p class="lead" style="margin:10px auto 0">Enter your name to personalise your progress and certificates.</p>
+    <input id="nameInput" placeholder="Your full name" maxlength="48" autocomplete="off">
+    <button class="bigbtn" style="width:100%;margin-top:18px" id="startBtn">Start learning</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="cert-svg-host" style="position:absolute;left:-9999px"></div>
+
+<script src="data.js"></script>
+<script>
+/* ---------------- state ---------------- */
+const LS="clyne_academy_v1";
+let state={name:"",done:{},exams:{},last:null};
+function load(){try{const s=JSON.parse(localStorage.getItem(LS));if(s)state=Object.assign(state,s);}catch(e){}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){}}
+load();
+
+/* ---------------- helpers ---------------- */
+const $=s=>document.querySelector(s);
+const view=$("#view");
+function lvl(id){return COURSE.levels.find(l=>l.id===id);}
+/* A level is organised as groups (main modules); each group holds modules (sub-modules).
+   allMods() flattens the sub-modules in order so unlock/progress logic stays simple. */
+function allMods(l){return l.groups.reduce((a,g)=>a.concat(g.modules),[]);}
+function mod(lid,mid){return allMods(lvl(lid)).find(m=>m.id===mid);}
+function groupOf(l,m){return l.groups.find(g=>g.modules.indexOf(m)>=0);}
+function levelDone(l){return allMods(l).every(m=>state.done[m.id]);}
+function levelUnlocked(l){const i=COURSE.levels.indexOf(l);if(i===0)return true;return !!state.exams[COURSE.levels[i-1].id];}
+function moduleUnlocked(l,m){if(!levelUnlocked(l))return false;const ms=allMods(l);const i=ms.indexOf(m);if(i===0)return true;return !!state.done[ms[i-1].id];}
+function examUnlocked(l){return levelUnlocked(l)&&allMods(l).every(m=>state.done[m.id]);}
+function levelPct(l){const ms=allMods(l);const n=ms.length+1;let d=ms.filter(m=>state.done[m.id]).length;if(state.exams[l.id])d++;return Math.round(d/n*100);}
+function overallPct(){let tot=0,d=0;COURSE.levels.forEach(l=>{const ms=allMods(l);tot+=ms.length+1;ms.forEach(m=>{if(state.done[m.id])d++;});if(state.exams[l.id])d++;});return Math.round(d/tot*100);}
+function initials(n){return (n.trim().split(/\s+/).map(w=>w[0]).slice(0,2).join("")||"?").toUpperCase();}
+function toast(msg,kind){const t=$("#toast");t.textContent=msg;t.className="toast show "+(kind||"");setTimeout(()=>t.className="toast",2600);}
+
+/* ---------------- sidebar ---------------- */
+function renderSidebar(){
+  $("#learnerName").textContent=state.name||"Learner";
+  $("#avInit").textContent=initials(state.name||"");
+  $("#learnerProg").textContent=overallPct()+"% complete";
+  const nav=$("#levelNav");nav.innerHTML="";
+  COURSE.levels.forEach((l,i)=>{
+    const un=levelUnlocked(l);
+    const b=document.createElement("button");
+    b.className="navbtn l"+(i+1)+(un?"":" lock");
+    b.innerHTML=`<span class="dot"></span>${l.name}${state.exams[l.id]?' ✓':''}`;
+    b.onclick=()=>un?showLevel(l.id):toast("Pass the previous level's exam to unlock this.","bad");
+    nav.appendChild(b);
+  });
+}
+function setActiveNav(key){document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.nav===key));}
+
+/* ---------------- HOME ---------------- */
+function showHome(){
+  setActiveNav("home");window.scrollTo(0,0);
+  const op=overallPct();
+  const rt=(typeof resumeTarget==="function")?resumeTarget():null;
+  let cards="";
+  COURSE.levels.forEach((l,i)=>{
+    const un=levelUnlocked(l),pct=levelPct(l),cls=["b","p","g"][i];
+    cards+=`<div class="card lvlcard ${un?"":"locked"}" ${un?`onclick="showLevel('${l.id}')"`:""}>
+      <div class="top">
+        <div><span class="pill ${cls}">${l.theme}</span><h3 style="margin-top:10px">${l.name}</h3></div>
+        <div class="ring" style="--p:${pct}"><i>${pct}%</i></div>
+      </div>
+      <div class="desc">${l.subtitle}</div>
+      <div class="meta">📚 ${allMods(l).length} modules · 🏆 ${state.exams[l.id]?'Certified ✓':'1 exam'}</div>
+      ${un?`<div class="cta">${pct>0?'Continue':'Start'} level →</div>`:`<div class="lockmsg">🔒 Complete ${COURSE.levels[i-1].name} to unlock</div>`}
+    </div>`;
+  });
+  view.innerHTML=`
+    <div class="hero">
+      <span class="pill b">Self-serve certification course</span>
+      <h1 style="margin-top:14px">Master CommandLyne</h1>
+      <p class="lead">Three levels — Beginner, Pro, Expert — take you from your first agent to running the platform across an organisation. Finish each level's exam to earn a certificate.</p>
+      <div class="hero-stats">
+        <div class="hstat"><div class="n">${op}%</div><div class="l">Overall progress</div></div>
+        <div class="hstat"><div class="n">${Object.keys(state.done).length}/${COURSE.levels.reduce((a,l)=>a+allMods(l).length,0)}</div><div class="l">Modules done</div></div>
+        <div class="hstat"><div class="n">${Object.keys(state.exams).length}/3</div><div class="l">Certificates earned</div></div>
+      </div>
+      <div class="pbar" style="margin-top:20px;max-width:640px"><i style="width:${op}%"></i></div>
+      ${rt?`<div style="margin-top:20px"><button class="bigbtn" onclick="resumeOrHome()">▶ Continue where you left off — ${rt.label}</button></div>`:""}
+    </div>
+    <h2>Your learning path</h2>
+    <div class="grid">${cards}</div>`;
+}
+
+/* ---------------- LEVEL ---------------- */
+function showLevel(lid){
+  const l=lvl(lid);if(!levelUnlocked(l)){toast("Locked","bad");return;}
+  window.scrollTo(0,0);state.last={t:"level",lid:lid};save();
+  let rows="";let n=0;
+  l.groups.forEach((g,gi)=>{
+    const gMods=g.modules,gDone=gMods.filter(m=>state.done[m.id]).length;
+    rows+=`<div class="grouphead"><div class="gh-l"><span class="gh-ix">${gi+1}</span>
+        <div><div class="gh-ti">${g.title}</div><div class="gh-su">${g.intro}</div></div></div>
+        <span class="gh-prog">${gDone}/${gMods.length}</span></div>`;
+    gMods.forEach((m)=>{
+      n++;const un=moduleUnlocked(l,m),dn=state.done[m.id];
+      const st=dn?`<span class="st done">Completed ✓</span>`:un?`<span class="st go">Start →</span>`:`<span class="st lock">🔒 Locked</span>`;
+      rows+=`<div class="modrow sub ${dn?'done':''} ${un?'avail':'locked'}" ${un?`onclick="showModule('${lid}','${m.id}')"`:""}>
+        <div class="ix">${dn?'✓':n}</div>
+        <div class="body"><div class="ti">${m.title}</div>
+          <div class="su"><span>${m.tag}</span><span>· ${m.duration}</span><span>· ${m.quiz.length}-question quiz</span></div>
+        </div>${st}</div>`;
+    });
+  });
+  const exU=examUnlocked(l),exP=state.exams[lid];
+  const exSt=exP?`<span class="st done">Passed ✓</span>`:exU?`<span class="st go">Take exam →</span>`:`<span class="st lock">🔒 Finish modules</span>`;
+  rows+=`<div class="modrow exrow ${exU?'avail':'locked'}" ${exU?`onclick="showExam('${lid}')"`:""}>
+      <div class="ix">🏆</div>
+      <div class="body"><div class="ti">${l.exam.title}</div>
+        <div class="su"><span>Certification exam</span><span>· ${l.exam.questions.length} questions</span><span>· 70% to pass</span></div>
+      </div>${exSt}</div>`;
+  if(exP)rows+=`<div class="modrow avail" onclick="showCert('${lid}')"><div class="ix">📜</div>
+      <div class="body"><div class="ti">View your ${l.name} certificate</div><div class="su"><span>Download or print</span></div></div>
+      <span class="st go">Open →</span></div>`;
+  const cls=["b","p","g"][COURSE.levels.indexOf(l)];
+  view.innerHTML=`
+    <button class="backbtn" onclick="showHome()">← Dashboard</button>
+    <div class="crumbs">Academy / <span>${l.name}</span></div>
+    <span class="pill ${cls}">${l.theme}</span>
+    <h1 style="margin-top:12px">${l.name}</h1>
+    <p class="lead">${l.blurb}</p>
+    <div class="pbar" style="max-width:640px;margin-top:14px"><i style="width:${levelPct(l)}%"></i></div>
+    <div class="modlist">${rows}</div>`;
+  renderSidebar();
+}
+
+/* ---------------- MODULE / LESSON ---------------- */
+let P={steps:[],idx:0,timer:null,playing:false};
+function showModule(lid,mid){
+  const l=lvl(lid),m=mod(lid,mid);if(!moduleUnlocked(l,m)){toast("Locked","bad");return;}
+  window.scrollTo(0,0);clearInterval(P.timer);state.last={t:"module",lid:lid,mid:mid};save();
+  const ls=m.lesson;
+  let steps="";ls.steps.forEach((s,i)=>{steps+=`<div class="stepitem ${i===0?'on':''}" data-i="${i}" onclick="goStep(${i})">
+    <div class="sn">${s.n}</div><div class="sc"><div class="st">${s.title}</div><div class="sd">${s.text}</div></div></div>`;});
+  let dots="";ls.steps.forEach((s,i)=>dots+=`<b class="${i===0?'on':''}" data-i="${i}" onclick="goStep(${i})"></b>`);
+  let ben="";ls.benefits.forEach(b=>ben+=`<li>${b}</li>`);
+  let prac="";
+  if(ls.practical){let ps="";ls.practical.steps.forEach(s=>ps+=`<li>${s}</li>`);
+    prac=`<div class="practical"><span class="pill t">Hands-on practical</span><h3 style="margin-top:10px">${ls.practical.title}</h3><ol>${ps}</ol></div>`;}
+  /* Use cases: prefer the role-tagged array (3 cases / 3 roles); fall back to legacy single fields. */
+  let ucHTML="";
+  if(ls.useCases&&ls.useCases.length){
+    ucHTML='<div class="usecases">'+ls.useCases.map(u=>`<div class="ucase"><span class="role">${u.role}</span><div class="uc">${u.text}</div></div>`).join("")+'</div>';
+  }else{
+    ucHTML=`<div class="callout"><div class="cl">Use case</div><p>${ls.useCase||""}</p></div>`+
+      (ls.realWorld?`<div class="callout real" style="margin-top:14px"><div class="cl">Real-world example</div><p>${ls.realWorld}</p></div>`:"");
+  }
+  view.innerHTML=`
+    <button class="backbtn" onclick="showLevel('${lid}')">← ${l.name}</button>
+    <div class="crumbs">${l.name} / <span>${m.title}</span></div>
+    <span class="pill ${["b","p","g"][COURSE.levels.indexOf(l)]}">${m.tag}</span>
+    <h1 style="margin-top:12px">${m.title}</h1>
+    <div class="section"><div class="kicker">What it is</div><p>${ls.what}</p></div>
+    <div class="section why"><div class="kicker">Why it exists</div><p>${ls.why}</p></div>
+    <div class="section"><div class="kicker">Key benefits</div><ul class="benefits">${ben}</ul></div>
+    <h2>${ls.howHeading||'How to use it — step by step'}</h2>
+    <div class="section">
+      <div class="player">
+        <div class="stage playing" id="stage">
+          <div class="badge-step" id="badge"></div>
+          <img id="shot" alt="">
+          <div class="spot"></div>
+        </div>
+        <div class="pcontrols">
+          <button class="pbtn" onclick="prevStep()">◀ Prev</button>
+          <button class="pbtn primary" id="playBtn" onclick="togglePlay()">⏸ Pause</button>
+          <button class="pbtn" onclick="nextStep()">Next ▶</button>
+          <div class="dots" id="dots">${dots}</div>
+        </div>
+        <div class="steplist" id="steplist">${steps}</div>
+      </div>
+    </div>
+    ${prac}
+    <h2>Real-world use cases — across roles</h2>
+    <div class="section">${ucHTML}</div>
+    <div class="qfoot" style="margin-top:26px">
+      <button class="bigbtn" onclick="showQuiz('${lid}','${mid}')">Take the module quiz →</button>
+      ${state.done[mid]?'<span class="result pass">✓ Already completed</span>':''}
+    </div>`;
+  P={steps:ls.steps,idx:0,timer:null,playing:true};
+  renderStep();startTimer();
+}
+function renderStep(manual){
+  const img=$("#shot");
+  if(!img){clearInterval(P.timer);return;} /* lesson left the DOM; stop the player */
+  const s=P.steps[P.idx];
+  img.classList.remove("anim");void img.offsetWidth;img.src=s.img;img.classList.add("anim");
+  $("#badge").textContent="Step "+s.n+" of "+P.steps.length+" — "+s.title;
+  document.querySelectorAll("#steplist .stepitem").forEach(e=>e.classList.toggle("on",+e.dataset.i===P.idx));
+  document.querySelectorAll("#dots b").forEach(e=>e.classList.toggle("on",+e.dataset.i===P.idx));
+  /* Only scroll the active step into view when the user actively navigates steps,
+     and never move the page itself — keep the active item visible within the list only.
+     This prevents the page jumping down to "How to use it" when a module first opens. */
+  if(manual){const on=document.querySelector("#steplist .stepitem.on");if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest"});}
+}
+function startTimer(){clearInterval(P.timer);P.timer=setInterval(()=>{P.idx=(P.idx+1)%P.steps.length;renderStep(false);},5000);P.playing=true;syncPlay();}
+function stopTimer(){clearInterval(P.timer);P.playing=false;syncPlay();}
+function syncPlay(){const b=$("#playBtn");if(b)b.textContent=P.playing?"⏸ Pause":"▶ Play";const st=$("#stage");if(st)st.classList.toggle("playing",P.playing);}
+function togglePlay(){P.playing?stopTimer():startTimer();}
+function goStep(i){P.idx=i;renderStep(true);stopTimer();}
+function nextStep(){P.idx=(P.idx+1)%P.steps.length;renderStep(true);stopTimer();}
+function prevStep(){P.idx=(P.idx-1+P.steps.length)%P.steps.length;renderStep(true);stopTimer();}
+
+/* ---------------- QUIZ ---------------- */
+function renderQuestions(qs,prefix){
+  let h="";qs.forEach((q,i)=>{
+    let opts="";q.options.forEach((o,j)=>{opts+=`<label class="opt" data-q="${i}" data-o="${j}">
+      <input type="radio" name="${prefix}_${i}" value="${j}"><span>${o}</span></label>`;});
+    h+=`<div class="qitem" data-q="${i}"><div class="qq"><span class="num">Q${i+1}.</span>${q.q}</div>
+      <div class="opts">${opts}</div><div class="explain" data-q="${i}"></div></div>`;});
+  return h;
+}
+function gradeQuiz(qs,prefix){
+  let correct=0,answered=0;
+  qs.forEach((q,i)=>{
+    const sel=document.querySelector(`input[name="${prefix}_${i}"]:checked`);
+    const exp=document.querySelector(`.explain[data-q="${i}"]`);
+    document.querySelectorAll(`.opt[data-q="${i}"]`).forEach(o=>{o.classList.remove("correct","wrong");
+      const j=+o.dataset.o;o.style.pointerEvents="none";
+      if(j===q.answer)o.classList.add("correct");
+      if(sel&&+sel.value===j&&j!==q.answer)o.classList.add("wrong");});
+    if(sel){answered++;if(+sel.value===q.answer)correct++;}
+    exp.innerHTML=`<b>${(sel&&+sel.value===q.answer)?'Correct.':'Answer: '+q.options[q.answer]+'.'}</b> ${q.explain}`;
+    exp.classList.add("show");
+  });
+  return {correct,answered,total:qs.length,pct:correct/qs.length};
+}
+function showQuiz(lid,mid){
+  const m=mod(lid,mid);window.scrollTo(0,0);
+  view.innerHTML=`
+    <button class="backbtn" onclick="showModule('${lid}','${mid}')">← Back to lesson</button>
+    <div class="crumbs">${lvl(lid).name} / ${m.title} / <span>Quiz</span></div>
+    <h1>Module Quiz</h1>
+    <p class="lead">Answer all ${m.quiz.length} questions, then submit. You need 70% to complete this module and unlock the next.</p>
+    <div class="quizwrap">${renderQuestions(m.quiz,"mq")}
+      <div class="qfoot">
+        <button class="bigbtn" id="subBtn">Submit answers</button>
+        <span id="qres"></span>
+      </div></div>`;
+  $("#subBtn").onclick=()=>{
+    const r=gradeQuiz(m.quiz,"mq");
+    if(r.answered<r.total){toast("Please answer all questions first.","bad");gradeReset(m.quiz);return;}
+    const pass=r.pct>=COURSE.passMark;
+    $("#qres").innerHTML=`<span class="result ${pass?'pass':'fail'}">${r.correct}/${r.total} — ${Math.round(r.pct*100)}% · ${pass?'PASSED ✓':'Not passed (need 70%)'}</span>`;
+    const foot=$("#subBtn").parentElement;
+    if(pass){
+      if(!state.done[mid]){state.done[mid]=true;save();renderSidebar();}
+      const l=lvl(lid),ms=allMods(l),i=ms.indexOf(m);
+      const next=ms[i+1];
+      $("#subBtn").outerHTML=next
+        ? `<button class="bigbtn" onclick="showModule('${lid}','${next.id}')">Next module →</button>`
+        : (examUnlocked(l)?`<button class="bigbtn gold" onclick="showExam('${lid}')">Take the Level exam 🏆</button>`:`<button class="bigbtn" onclick="showLevel('${lid}')">Back to level</button>`);
+      toast("Module complete! 🎉","ok");
+    }else{
+      $("#subBtn").outerHTML=`<button class="bigbtn ghost" onclick="showQuiz('${lid}','${mid}')">Try again</button>`;
+      toast("Review the lesson and retry.","bad");
+    }
+  };
+}
+function gradeReset(qs){qs.forEach((q,i)=>{document.querySelectorAll(`.opt[data-q="${i}"]`).forEach(o=>{o.style.pointerEvents="";o.classList.remove("correct","wrong");});const e=document.querySelector(`.explain[data-q="${i}"]`);e.classList.remove("show");});}
+
+/* ---------------- EXAM ---------------- */
+function showExam(lid){
+  const l=lvl(lid);if(!examUnlocked(l)){toast("Finish all modules first.","bad");return;}
+  window.scrollTo(0,0);const ex=l.exam;
+  view.innerHTML=`
+    <button class="backbtn" onclick="showLevel('${lid}')">← ${l.name}</button>
+    <div class="crumbs">${l.name} / <span>Certification Exam</span></div>
+    <span class="pill g">Certification exam</span>
+    <h1 style="margin-top:12px">${ex.title}</h1>
+    <p class="lead">${ex.intro}</p>
+    <div class="quizwrap">${renderQuestions(ex.questions,"ex")}
+      <div class="qfoot"><button class="bigbtn gold" id="exBtn">Submit exam</button><span id="exres"></span></div></div>`;
+  $("#exBtn").onclick=()=>{
+    const r=gradeQuiz(ex.questions,"ex");
+    if(r.answered<r.total){toast("Answer every question to submit the exam.","bad");gradeReset(ex.questions);return;}
+    const pass=r.pct>=COURSE.passMark;
+    $("#exres").innerHTML=`<span class="result ${pass?'pass':'fail'}">${r.correct}/${r.total} — ${Math.round(r.pct*100)}% · ${pass?'PASSED ✓':'Not passed (need 70%)'}</span>`;
+    if(pass){
+      state.exams[lid]=true;save();renderSidebar();
+      $("#exBtn").outerHTML=`<button class="bigbtn gold" onclick="showCert('${lid}')">Get your certificate 📜</button>`;
+      toast("Level passed — certificate unlocked! 🏆","ok");
+    }else{
+      $("#exBtn").outerHTML=`<button class="bigbtn ghost" onclick="showExam('${lid}')">Retake exam</button>`;
+      toast("Almost — review and retake.","bad");
+    }
+  };
+}
+
+/* ---------------- CERTIFICATE ---------------- */
+function certSVG(l){
+  const name=state.name||"Learner";
+  const date=new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
+  const accent=["#5b8cff","#8b6bff","#f4c869"][COURSE.levels.indexOf(l)];
+  return `<svg viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Helvetica,Arial,sans-serif">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#0e1530"/><stop offset="1" stop-color="#161f44"/></linearGradient>
+      <linearGradient id="ac" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="${accent}"/><stop offset="1" stop-color="#21d4a8"/></linearGradient>
+    </defs>
+    <rect width="1000" height="700" fill="url(#bg)"/>
+    <rect x="24" y="24" width="952" height="652" rx="20" fill="none" stroke="${accent}" stroke-opacity="0.5" stroke-width="2"/>
+    <rect x="36" y="36" width="928" height="628" rx="16" fill="none" stroke="#33407a" stroke-width="1"/>
+    <g transform="translate(500,118)">
+      <rect x="-28" y="-28" width="56" height="56" rx="15" fill="url(#ac)"/>
+      <text x="0" y="9" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">C</text>
+    </g>
+    <text x="500" y="186" text-anchor="middle" fill="#9aa7d4" font-size="17" letter-spacing="3" font-weight="700">COMMANDLYNE ONBOARDING ACADEMY</text>
+    <text x="500" y="246" text-anchor="middle" fill="#eaf0ff" font-size="40" font-weight="800">Certificate of Completion</text>
+    <text x="500" y="296" text-anchor="middle" fill="#9aa7d4" font-size="18">This is proudly presented to</text>
+    <text x="500" y="362" text-anchor="middle" fill="#fff" font-size="48" font-weight="800">${name.replace(/[<&>]/g,"")}</text>
+    <line x1="300" y1="392" x2="700" y2="392" stroke="${accent}" stroke-width="2"/>
+    <text x="500" y="438" text-anchor="middle" fill="#dbe3ff" font-size="19">for successfully completing</text>
+    <text x="500" y="486" text-anchor="middle" fill="url(#ac)" font-size="30" font-weight="800">CommandLyne ${l.name.replace("Level","Level")} — ${l.theme}</text>
+    <text x="500" y="524" text-anchor="middle" fill="#9aa7d4" font-size="16">${l.subtitle}</text>
+    <g transform="translate(250,600)">
+      <text x="0" y="0" fill="#6f7cae" font-size="13" letter-spacing="1">DATE</text>
+      <text x="0" y="26" fill="#eaf0ff" font-size="18" font-weight="700">${date}</text>
+    </g>
+    <g transform="translate(750,600)" text-anchor="end">
+      <text x="0" y="0" fill="#6f7cae" font-size="13" letter-spacing="1">ISSUED BY</text>
+      <text x="0" y="26" fill="#eaf0ff" font-size="18" font-weight="700">CommandLyne · Codimite AI Labs</text>
+    </g>
+    <text x="500" y="652" text-anchor="middle" fill="#46527f" font-size="12">Credential ID: CLYNE-${l.id}-${(name.replace(/\s/g,"").slice(0,4).toUpperCase()||"USER")}-${new Date().getFullYear()}</text>
+  </svg>`;
+}
+function showCert(lid){
+  const l=lvl(lid);if(!state.exams[lid]){toast("Pass the exam first.","bad");return;}
+  window.scrollTo(0,0);
+  const svg=certSVG(l);
+  $("#cert-svg-host").innerHTML=svg;$("#cert-svg-host").style.position="absolute";$("#cert-svg-host").style.left="-9999px";
+  view.innerHTML=`
+    <button class="backbtn" onclick="showLevel('${lid}')">← ${l.name}</button>
+    <div class="crumbs">${l.name} / <span>Certificate</span></div>
+    <h1>🏆 Congratulations, ${state.name||"Learner"}!</h1>
+    <p class="lead">You've earned your <b>${l.name} — ${l.theme}</b> certificate.${COURSE.levels.indexOf(l)<2?' Your next level is now unlocked.':' You are now a certified CommandLyne Expert.'}</p>
+    <div class="certwrap"><div style="width:100%;max-width:820px">${svg}</div></div>
+    <div class="certactions">
+      <button class="bigbtn" onclick="window.print()">🖨 Print / Save as PDF</button>
+      <button class="bigbtn ghost" onclick="downloadCert('${lid}')">⬇ Download (SVG)</button>
+      ${COURSE.levels.indexOf(l)<2?`<button class="bigbtn gold" onclick="showLevel('${COURSE.levels[COURSE.levels.indexOf(l)+1].id}')">Start next level →</button>`:`<button class="bigbtn gold" onclick="showHome()">Back to dashboard</button>`}
+    </div>`;
+}
+function downloadCert(lid){
+  const l=lvl(lid);const blob=new Blob([certSVG(l)],{type:"image/svg+xml"});
+  const url=URL.createObjectURL(blob);const a=document.createElement("a");
+  a.href=url;a.download=`CommandLyne_${l.id}_Certificate_${(state.name||"Learner").replace(/\s+/g,"_")}.svg`;
+  document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  toast("Certificate downloaded.","ok");
+}
+
+/* ---------------- name modal + boot ---------------- */
+function openName(force){
+  const m=$("#nameModal");m.classList.remove("hidden");
+  $("#nameInput").value=force?(state.name||""):"";$("#nameInput").focus();
+}
+$("#startBtn").onclick=()=>{const v=$("#nameInput").value.trim();if(!v){toast("Please enter your name.","bad");return;}state.name=v;save();$("#nameModal").classList.add("hidden");renderSidebar();showHome();};
+$("#nameInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("#startBtn").click();});
+$("#renameBtn").onclick=()=>{const v=prompt("Your name:",state.name||"");if(v&&v.trim()){state.name=v.trim();save();renderSidebar();toast("Name updated.","ok");}};
+$("#resetBtn").onclick=()=>{if(confirm("Reset all progress and certificates? This cannot be undone.")){state.done={};state.exams={};state.last=null;save();renderSidebar();showHome();toast("Progress reset.","ok");}};
+$$("[data-nav='home']");function $$(s){const e=document.querySelector(s);if(e)e.onclick=showHome;}
+
+/* Resume where the learner left off (falls back to the dashboard) */
+function resumeTarget(){
+  const lp=state.last;if(!lp)return null;
+  try{
+    if(lp.t==="module"){const l=lvl(lp.lid),m=l&&mod(lp.lid,lp.mid);if(l&&m&&moduleUnlocked(l,m))return {label:m.title,go:()=>showModule(lp.lid,lp.mid)};}
+    if(lp.t==="level"){const l=lvl(lp.lid);if(l&&levelUnlocked(l))return {label:l.name,go:()=>showLevel(lp.lid)};}
+  }catch(e){}
+  return null;
+}
+function resumeOrHome(){const t=resumeTarget();if(t){t.go();}else{showHome();}}
+
+renderSidebar();
+if(!state.name){openName(false);}else{$("#nameModal").classList.add("hidden");resumeOrHome();}
+</script>
+</body>
+</html>

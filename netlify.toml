@@ -1,0 +1,7 @@
+# Static site — no build step required.
+# If you commit this folder as the repo root, the defaults below work as-is.
+# If you commit the PARENT folder, set publish = "CommandLyne_Onboarding_Portal".
+
+[build]
+  publish = "."
+  command = ""
